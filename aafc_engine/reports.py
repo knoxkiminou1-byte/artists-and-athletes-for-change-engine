@@ -103,6 +103,11 @@ def _render_audit_markdown(
     lines.append("")
     lines.append(f"Audit ID: `{audit.get('id')}` | Generated: {created_at}")
     lines.append("")
+    lines.append("This is a first pass on whether a customer can book from a phone.")
+    lines.append("Read booking, call, mobile, and 'page wouldn’t load' items first.")
+    lines.append("AAFC’s paid work is a booking-path upgrade ($497–$997), not a rebuild.")
+    lines.append("This file is not a contract and not a promise that every item will be fixed.")
+    lines.append("")
 
     lines.append("## Score")
     lines.append("")

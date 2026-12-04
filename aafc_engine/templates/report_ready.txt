@@ -1,12 +1,10 @@
 Hi {{customer_name}},
 
-Your website audit report for {{business_name}} is ready:
+The first-pass report for {{business_name}} is ready:
 
 {{report_link}}
 
-Headline numbers: score {{score}}, grade {{grade}}. The report groups every
-finding by severity, explains why each one matters, and lists concrete fixes
-with a verification step for each.
+Score {{score}}, grade {{grade}}. Read the booking / mobile / trust items first. Those are the ones AAFC fixes as a $497–$997 upgrade — no rebuild.
 
 Next step: {{next_step}}
 

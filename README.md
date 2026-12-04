@@ -11,6 +11,15 @@ smallest architecture that genuinely runs the workflow.
 turning findings into paid fix/retainer work, and (later) any client instance
 that needs the same audit → fix → verify loop.
 
+## Live vs staged
+
+- **What's staged (in the repo, not deployed):** `web/index.html`, `web/app.js`,
+  `web/styles.css`, engine CTA detection (`aafc_engine/auditor/engine.py`),
+  email templates (`aafc_engine/templates/`).
+- **Where the deploy rule lives:** `SYSTEM_STATUS.md` (top of file).
+- **The rule:** Kim authorizes every deploy — no `vercel --prod`, no dashboard
+  promote, no "just push main."
+
 **HOW IT WORKS.** `aafc_engine/` Python package + `aafc` CLI. Data lives in
 `data/clients/<client_id>/` as JSON (git-ignored). The website auditor is the
 vendored, already-proven SitePulse engine (`aafc_engine/auditor/engine.py` —
@@ -36,11 +45,11 @@ stderr and exit 1.
 Email is the customer identifier; duplicates are impossible by construction.
 
 ```bash
-./aafc customer resolve --email jane@acmebakery.test      # FOUND or NEW
-./aafc customer register --email jane@acmebakery.test --name "Jane Doe" \
-    --business "Acme Bakery" --source referral
-./aafc customer file --email jane@acmebakery.test         # full filing cabinet
-./aafc website add --client <id> --url https://acmebakery.test --authorize
+./aafc customer resolve --email owner@fadesexample.test      # FOUND or NEW
+./aafc customer register --email owner@fadesexample.test --name "Jordan Owner" \
+    --business "Fades Example" --source referral
+./aafc customer file --email owner@fadesexample.test         # full filing cabinet
+./aafc website add --client <id> --url https://fadesexample.test --authorize
 ```
 
 `--authorize` records that the customer authorized the audit. `audit-full`
@@ -54,8 +63,8 @@ having permission to inspect are separate things.
 ./aafc checks capabilities          # renderer availability + runtime report
 ./aafc audit run --client <id> --website <id> [--pages 6]
 ./aafc audit run --client <id> --website <id> --no-render   # force HTTP-only
-./aafc audit-full --email jane@acmebakery.test   # website + social + cross-channel
-./aafc footprint --email jane@acmebakery.test    # public digital-footprint discovery
+./aafc audit-full --email owner@fadesexample.test   # website + social + cross-channel
+./aafc footprint --email owner@fadesexample.test    # public digital-footprint discovery
 ```
 
 `audit run` renders with the local headless Chromium by default (when

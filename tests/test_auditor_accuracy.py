@@ -309,3 +309,80 @@ def test_review_hint_true_maps_to_needs_manual_review():
 
 def test_needs_rendered_review_in_confidence_vocabulary():
     assert "NEEDS_RENDERED_REVIEW" in findings_mod.CONFIDENCES
+
+
+# ---------------------------------------------------------------------------
+# CTA detection — Round 2 (2026-09-28): booking-platform href needles
+# ---------------------------------------------------------------------------
+BOOKING_LINK_HTML = """<html><head>
+<title>Desert Bloom Barbershop — cuts and fades in Testville</title>
+<meta name="description" content="Desert Bloom Barbershop: walk-ins welcome, book your chair online today.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head><body>
+<h1>Desert Bloom Barbershop</h1>
+<p>""" + "x" * 1200 + """</p>
+<a href="https://booksy.com/en-us/desert-bloom-barbershop">Appointments</a>
+</body></html>"""
+
+
+def test_booksy_appointments_link_counts_as_cta():
+    """An 'Appointments' link to booksy.com must not emit the missing-CTA
+    finding — booking-destination hrefs count as calls-to-action."""
+    found, stats = parse_and_check("https://desertbloom.test/", BOOKING_LINK_HTML)
+    assert stats["cta_count"] >= 1
+    assert not any(f["check"] == "cta" for f in found), (
+        "booksy Appointments link must not emit 'No clear call-to-action found'")
+
+
+def test_booking_href_needle_works_without_cta_word_in_text():
+    """The href needle alone (no CTA word in visible text) suppresses the
+    missing-CTA finding — e.g. 'Hours & prices' linking to a booksy page."""
+    html = ('<html><head><title>T</title></head><body><h1>T</h1>'
+            '<a href="https://booksy.com/en-us/some-shop">Hours &amp; prices</a>'
+            '<p>' + "plain content. " * 40 + '</p></body></html>')
+    found, stats = parse_and_check("https://x.com/", html)
+    assert stats["cta_count"] >= 1
+    assert not any(f["check"] == "cta" for f in found)
+
+
+def test_page_without_any_cta_still_flagged():
+    """A page with neither CTA words nor booking links still gets flagged."""
+    html = ('<html><head><title>T</title></head><body><h1>T</h1>'
+            '<a href="/about.html">About us</a>'
+            '<p>' + "plain content. " * 40 + '</p></body></html>')
+    found, stats = parse_and_check("https://x.com/", html)
+    assert stats["cta_count"] == 0
+    assert any(f["check"] == "cta" for f in found)
+
+
+# ---------------------------------------------------------------------------
+# CTA detection — Round 3 (2026-09-28): tel:/sms: href prefixes
+# ---------------------------------------------------------------------------
+TEL_LINK_HTML = """<html><head>
+<title>Desert Bloom Barbershop — cuts and fades in Testville</title>
+<meta name="description" content="Desert Bloom Barbershop: walk-ins welcome, book your chair online today.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head><body>
+<h1>Desert Bloom Barbershop</h1>
+<p>""" + "x" * 1200 + """</p>
+<a href="tel:+15555550199">504-555-0199</a>
+</body></html>"""
+
+
+def test_tel_link_counts_as_cta():
+    """A tel: link whose visible text has no CTA word must not emit the
+    missing-CTA finding — a bare click-to-call number is a call-to-action."""
+    found, stats = parse_and_check("https://desertbloom.test/", TEL_LINK_HTML)
+    assert stats["cta_count"] >= 1
+    assert not any(f["check"] == "cta" for f in found), (
+        "tel: link must not emit 'No clear call-to-action found'")
+
+
+def test_sms_link_counts_as_cta():
+    """Same rule for sms: links (click-to-text)."""
+    html = ('<html><head><title>T</title></head><body><h1>T</h1>'
+            '<a href="SMS:+15555550199">Text us</a>'
+            '<p>' + "plain content. " * 40 + '</p></body></html>')
+    found, stats = parse_and_check("https://x.com/", html)
+    assert stats["cta_count"] >= 1
+    assert not any(f["check"] == "cta" for f in found)

@@ -284,10 +284,13 @@ def test_tg_honesty_no_padding(store):
     cid = clients.find_client_by_email(store, email)["id"]
     site, _ = websites.add_website(store, cid, "https://example.com", authorized=True)
     hand_audit(store, cid, site["id"], [{
-        "check": "https",  # real check name, but in NO service's evidence_triggers
+        # Round 3 (2026-09-28): "https" is now a booking_path_upgrade trigger,
+        # so the no-trigger check moved to "charset" — still a real check
+        # name, still in NO service's evidence_triggers.
+        "check": "charset",
         "severity": "LOW",
-        "issue": "HTTPS serving fine",
-        "evidence": "TLS valid; page served over HTTPS.",
+        "issue": "Charset declared fine",
+        "evidence": "Charset declared; page renders text correctly.",
     }])
 
     built = opportunities.build_opportunity_map(store, cid, current_offering="website-audit")

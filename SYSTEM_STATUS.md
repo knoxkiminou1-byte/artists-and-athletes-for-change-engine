@@ -1,14 +1,15 @@
+STAGED ≠ LIVE — 2026-09-28 — Live: https://aafc-engine.vercel.app still serves the pre-Round-1 HTML (generic H1, no OG, CLI sentence). Do not assume otherwise. — Staged in repo, not deployed: web/index.html hero + meta, web/app.js https prefix + .next block + shop-line map, web/styles.css .next + .shop-line + print block, engine CTA detection, email templates. — Deploy rule: no vercel --prod, no dashboard promote, no 'just push main.' Kim authorizes. — Personal site kiminouknox.com: DOWN. Do not add its paths to new copy.
+
 # AAFC Engine — Canonical System Status
 
-**As of:** 2026-09-27 (final hardening pass)
+**As of:** 2026-09-28 (Rounds 1–6 staged, not deployed)
 **Repository:** `https://github.com/knoxkiminou1-byte/aafc-engine`
 **Production:** `https://aafc-engine.vercel.app`
 **Baseline commit (pre-hardening):** `349bc79`
 
-## Overall: VERIFIED
+## Overall: Business layer tested locally (141 passed). Hosted UI on Vercel is the pre-Round-1 page. Do not deploy.
 
-The business layer is complete, hardened, and production-ready. All 133
-repository tests pass. The real-customer pilot (Ty/LONHA) runs end-to-end.
+The Rounds 1–6 shop alignment (shop copy, NIT split, SHOP_LINE map, shop errors, button text, templates, security headers, URL-field freeze, in-flight guard) lives only in the working tree, staged, not deployed. The real-customer pilot (Ty/LONHA) runs end-to-end on the business layer.
 
 ## Subsystem classifications
 
@@ -31,11 +32,11 @@ repository tests pass. The real-customer pilot (Ty/LONHA) runs end-to-end.
 | Gmail delivery | VERIFIED | Dry-run default; real send needs explicit flag |
 | SwiftSend delivery | BLOCKED | Intentional; contract unverified — raises, never guesses |
 | Hosted API | VERIFIED | Rate-limited (10/60s/IP); 429 + Retry-After; URL validation |
-| Web UI | VERIFIED | Loading/error/empty states; XSS-escaped output |
+| Web UI | STAGED / NOT LIVE | Shop copy, NIT split, SHOP_LINE, shop errors live only in working tree |
 
 ## Test evidence
 
-- Full suite: **133 passed** (2026-09-27)
+- Full suite: **141 passed** (2026-09-28)
 - New hardening tests: `tests/test_hardening.py` (30 tests)
 - Try-to-break matrix: 10/10 passed (scratch, 2026-09-27)
 - Pilot: Ty/LONHA end-to-end — see below
@@ -65,7 +66,7 @@ No invented data at any step. No customer email sent.
 ## Production deployment
 
 - **Live site:** `https://aafc-engine.vercel.app` — verified responding 2026-09-27
-  (HTTP 200, audit API returns real results for example.com).
+  (HTTP 200).
 - **Currently deployed commit:** `349bc79` (pre-hardening baseline).
 - **Hardening commit:** `9208dc3` — committed locally, **push pending**.
   No GitHub credentials were available at push time; the push needs a

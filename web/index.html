@@ -3,16 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AAFC Website Health Check</title>
+<title>Free Website Check for Barbershops | AAFC</title>
+<meta name="description" content="Paste your shop site. In about 40 seconds see what's blocking bookings — broken links, missing hours, weak mobile, no clear Book Now. Free first pass from AAFC.">
+<meta property="og:title" content="Free Website Check for Barbershops | AAFC">
+<meta property="og:description" content="Paste your shop site. In about 40 seconds see what's blocking bookings — broken links, missing hours, weak mobile, no clear Book Now. Free first pass from AAFC.">
+<meta property="og:url" content="https://aafc-engine.vercel.app">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://aafc-engine.vercel.app/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#111111">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <main class="wrap">
   <header>
-    <h1>Website Health Check</h1>
-    <p class="sub">A quick, honest look at how your website is doing — powered by the AAFC audit engine.</p>
-    <p class="mode"><strong>Hosted Quick Audit:</strong> up to 3 pages · ~40&nbsp;second budget · HTTP-only.
-      For the full 6-page rendered audit, run the CLI (<code>aafc audit run</code>).</p>
+    <h1>Is your shop site actually bookable?</h1>
+    <p class="sub">Free 40-second check. We look at the path from "I need a cut" to "I booked" — then show you what's in the way.</p>
+    <p class="mode"><strong>Quick look:</strong> up to 3 pages, public sites only.
+      The full shop audit (booking path, hours, phone, reviews, mobile) is the $497–$997 upgrade — not this page.</p>
   </header>
 
   <form id="audit-form">
@@ -20,14 +29,15 @@
     <div class="row">
       <input id="url" name="url" type="text" inputmode="url" autocomplete="url"
              placeholder="https://example.com" required>
-      <button type="submit" id="go">Run audit</button>
+      <button type="submit" id="go">Check the shop</button>
     </div>
     <p class="hint">Public websites only. The report is generated fresh each run — results live in short-lived server memory only (to show you this page) and are never saved to a database.</p>
   </form>
 
   <section id="status" class="hidden" aria-live="polite"></section>
-  <section id="report" class="hidden"></section>
+  <section id="report" class="hidden" tabindex="-1"></section>
 </main>
+<footer class="site-foot">AAFC — website upgrades for local shops, not rebuilds. This page is a free first pass. It does not book an appointment and it does not change your site.</footer>
 <script src="/app.js"></script>
 </body>
 </html>

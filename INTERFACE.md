@@ -125,6 +125,22 @@ Vendor ~/workspace/sitepulse/audit.py VERBATIM except:
 - `from .engine import audit_site` must work; `auditor/__init__.py` re-exports
   `audit_site`.
 
+## Hosted Quick Audit UI (web/)
+
+Contract for the hosted Quick Audit page (`web/index.html`, `web/app.js`,
+`web/styles.css`) so it cannot drift out of sync with the engine:
+
+- API finding field `title` is shown as the card heading (the engine's
+  title). Field `issue` is the CLI/report twin; the hosted UI does not
+  read it.
+- `SHOP_LINE[check]` is display-only and its keys must be real engine
+  check names (the `F(url, "...")` names in `auditor/engine.py`).
+- NIT set (collapsed under the "Smaller items" details/summary element):
+  `heading_order`, `lang`, `charset`, `canonical`, `open_graph`,
+  `structured_data`, `hsts`.
+- Do not put the booking-pinning checks in NIT: `cta`, `forms`,
+  `viewport`, `https`, `fetch`, `http_status`, `broken_links`, `ttfb`.
+
 ## auditor/registry.py  (the plugin model, spec R)
 
 ```python

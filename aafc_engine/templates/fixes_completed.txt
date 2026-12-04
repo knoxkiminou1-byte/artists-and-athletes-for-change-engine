@@ -1,9 +1,7 @@
 Hi {{customer_name}},
 
-The planned fixes for {{website}} are complete — {{findings_count}} item(s)
-implemented for {{business_name}}.
+The booking-path work on {{website}} is in place for {{business_name}} ({{findings_count}} item(s)). We do not call it done until a re-check on a phone shows Book or Call still works.
 
-Next step: {{next_step}} (we recommend a re-audit to verify every fix with
-fresh evidence before we call the project done).
+Next step: {{next_step}}
 
 — The AAFC Team

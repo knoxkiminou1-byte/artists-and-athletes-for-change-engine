@@ -16,6 +16,7 @@ input[type=text] { flex: 1; padding: .7rem .8rem; font-size: 1rem;
 button { padding: .7rem 1.3rem; font-size: 1rem; font-weight: 600;
          background: #111; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
 button:disabled { opacity: .5; cursor: wait; }
+input:disabled { opacity: .6; cursor: wait; }
 .hint { font-size: .85rem; color: #777; }
 .hidden { display: none; }
 #status { margin: 1rem 0; padding: 1rem; background: #eef4ff; border: 1px solid #bcd3f7;
@@ -44,3 +45,19 @@ button:disabled { opacity: .5; cursor: wait; }
 .notes li { margin-bottom: .3rem; }
 h2 { margin-top: 2rem; }
 footer { margin-top: 3rem; font-size: .8rem; color: #999; }
+section.next { border-top: 2px solid #e5e5e5; margin-top: 2.5rem; padding-top: 1.5rem;
+               color: #555; font-size: .93rem; }
+section.next h2 { margin-top: 0; font-size: 1.15rem; color: #1c1c1e; }
+section.next p { margin: .5rem 0; line-height: 1.6; }
+.shop-line { font-size: .95rem; font-weight: 600; margin: .15rem 0 .4rem; }
+.site-foot { max-width: 760px; margin: 2.5rem auto 0; padding: 0 1.25rem 2.5rem; font-size: .85rem; color: #666; }
+#report:focus { outline: 2px solid #111; outline-offset: 4px; }
+details.finding-more { margin-top: 1rem; color: #555; }
+
+@media print {
+  #audit-form, .mode, .hint, button, #status { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .finding { break-inside: avoid; }
+  .next { break-inside: avoid; border: 1px solid #111; padding: 12px; }
+  a { text-decoration: none; color: #000; }
+}

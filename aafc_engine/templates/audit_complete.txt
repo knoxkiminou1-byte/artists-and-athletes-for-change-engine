@@ -1,10 +1,6 @@
 Hi {{customer_name}},
 
-The website audit for {{business_name}} ({{website}}) is complete.
-
-Your site scored {{score}} (grade {{grade}}). We found {{findings_count}}
-issue(s) worth your attention, ranked by severity, each with concrete
-evidence, why it matters, and a recommended fix.
+The first pass on {{business_name}} ({{website}}) is done. Booking, call, and mobile items are the ones to read first. This is not a rebuild quote.
 
 Next step: {{next_step}}
 

@@ -71,11 +71,27 @@ def page_kind(url):
     return "content"
 
 CTA_WORDS = (
-    "buy", "shop", "order", "book", "schedule", "call now", "call",
-    "contact", "get started", "sign up", "signup", "subscribe", "quote",
-    "demo", "trial", "download", "learn more", "start", "join", "hire",
-    "request", "apply", "donate",
+    "buy", "shop", "order", "book", "schedule", "appointment", "reserve",
+    "book now", "book online", "call now", "call", "contact", "get started",
+    "sign up", "signup", "subscribe", "quote", "demo", "trial", "download",
+    "learn more", "start", "join", "hire", "request", "apply", "donate",
 )
+
+# Booking-platform / booking-path href needles: a link to a real booking
+# destination counts as a call-to-action even when its visible text has no
+# CTA word (e.g. "Appointments" -> booksy.com). Matched case-insensitively
+# against the raw href.
+BOOKING_HREF_NEEDLES = (
+    "booksy.", "squareup.com/appointments", "square.site", "calendly.",
+    "setmore.", "acuityscheduling.", "styleseat.", "vagaro.", "/book",
+    "book-now", "appointments",
+)
+
+# Click-to-call / click-to-text href prefixes: a tel:/sms: link is a
+# call-to-action even when its visible text has no CTA word (e.g. the bare
+# phone number "504-555-0199"). Matched case-insensitively against the raw
+# href prefix.
+CALL_HREF_PREFIXES = ("tel:", "sms:")
 
 
 # ----------------------------------------------------------------------------
@@ -807,6 +823,13 @@ def check_page(url, res, parser, rendered=None):
                 if any(w in l["text"].lower() for w in CTA_WORDS) and l["text"].strip()]
     cta_hits += [b for b in parser.buttons
                  if any(w in b.lower() for w in CTA_WORDS) and b.strip()]
+    # Booking-destination links count as CTAs even without a CTA word in the
+    # visible text (e.g. "Appointments" linking to booksy.com).
+    cta_hits += [l for l in parser.links
+                 if any(n in (l.get("href") or "").lower() for n in BOOKING_HREF_NEEDLES)]
+    # Click-to-call / click-to-text links count as CTAs too (tel:, sms:).
+    cta_hits += [l for l in parser.links
+                 if (l.get("href") or "").lower().startswith(CALL_HREF_PREFIXES)]
     stats["cta_count"] = len(cta_hits)
     if not cta_hits:
         findings.append(F(url, "cta", "warning", "No clear call-to-action found",

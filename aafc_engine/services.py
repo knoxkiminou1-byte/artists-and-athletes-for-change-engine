@@ -171,8 +171,9 @@ def match_services(findings: list[dict]) -> list[dict]:
                 "service": service["slug"],
                 "triggered_by": [f.get("id") for f in hit],
                 "why": (
-                    f"{len(hit)} finding(s) match this service's evidence "
-                    f"triggers: {', '.join(check_names)}"
+                    f"{(service.get('tagline') or service.get('name')).rstrip('.')}. "
+                    f"Triggered by: {', '.join(check_names)} "
+                    f"({len(hit)} finding(s))."
                 ),
             }
         )

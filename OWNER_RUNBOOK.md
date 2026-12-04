@@ -18,6 +18,19 @@ That resolves (or registers) the customer, runs the audit, discovers the
 social footprint, builds the opportunity map, and writes the report. The
 report path is printed at the end.
 
+## First shop job ($497–$997, no rebuild)
+
+1. Do not deploy. Live Vercel is behind the staged `web/` files.
+2. Register the shop: `./aafc customer register --email <email> --name "<owner>" --business "<shop>" --source walkup`
+3. Add the site with permission: `./aafc website add --client <id> --url https://<shop> --authorize`
+4. Full local audit (not the 3-page hosted pass): `./aafc audit run --client <id> --website <id>`
+5. Read findings in this order: cta, forms, viewport, https, fetch, broken_links.
+6. Report: `./aafc report --email <email> --audit <audit_id>`
+7. Opportunities: `./aafc opportunities --email <email>` — expect `booking_path_upgrade` if those checks fired.
+8. Money: `./aafc money add --email <email> --kind INVOICE --amount 497 --status EXPECTED --evidence "<invoice note>"` (or 997). Never invent a receivable.
+9. Do not send `audit_received` / `report_ready` until Kim says send. Templates are copy, not a mail merge.
+10. If kiminouknox.com is still down, do not put it in the report or the email.
+
 ## Daily commands
 
 | What | Command |
@@ -85,3 +98,7 @@ Public site: `https://aafc-engine.vercel.app` — paste a URL, get a Quick Audit
 - Don't run the pilot script against real customer data — it wipes and
   rebuilds its own store.
 - Don't buy anything or connect paid services without saying so first.
+- Do not `vercel --prod` or promote a preview. Kim authorizes.
+- Do not put kiminouknox.com URLs in reports or templates while the site is down.
+- Do not send any `aafc_engine/templates/*.txt` mail. Dry-run only until Kim says send.
+- Do not add engine checks named robots_txt or sitemap — those are not F() names.

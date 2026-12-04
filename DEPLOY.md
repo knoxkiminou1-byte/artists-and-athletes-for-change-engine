@@ -1,3 +1,5 @@
+DO NOT DEPLOY. Kim authorizes every production ship. Staged `web/` (Rounds 1–3) is ahead of https://aafc-engine.vercel.app. If you are reading this to 'just check it works,' stop. Use local files + `./aafc`.
+
 # DEPLOY.md — AAFC Engine → Vercel
 
 How to take this repo from GitHub to a live hosted **Quick Audit** on
@@ -37,11 +39,14 @@ Vercel, and what the hosted version can and cannot do.
    * **Environment Variables:** none
 4. **Deploy.**
 5. When the build finishes, open the production URL and verify:
-   * The homepage loads: title "AAFC Website Health Check".
-   * Enter `https://example.com`, click **Run audit**, and wait.
-     Within ~40 seconds you should see a real report (status, score,
-     findings). `example.com` scores low on purpose — it has almost no
-     content — which proves the engine really ran.
+   * The homepage loads: title "Free Website Check for Barbershops | AAFC".
+   * The H1 is "Is your shop site actually bookable?".
+   * The CLI sentence `aafc audit run` does NOT appear anywhere on the page.
+   * Enter a bare domain (`yourshop.com`) and click **Check the shop** — the client
+     prepends `https://`. Within ~40 seconds you should see a real report
+     (status, score, findings).
+   * After the report: a `.next` block naming the $497–$997 booking-path upgrade.
+   * `example.com` is no longer the acceptance URL — do not demo with it.
    * `POST /api/audit` with a bad URL (`{"url": "not a url"}`) returns
      HTTP 400 with an error message (not a crash page).
 
